@@ -7,6 +7,7 @@ import { InlineCode } from "@/components/InlineCode";
 import { Section } from "@/components/Section";
 import { TweetCard } from "@/components/TweetCard";
 import { getAllDays, getDay, leetcodeUrl } from "@/lib/content";
+import { formatDate } from "@/lib/format";
 import { renderMarkdown } from "@/lib/render";
 
 export function generateStaticParams(): { n: string }[] {
@@ -20,11 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/day/[n]">): Promi
   return { title: `Day ${day.day}: ${day.title}`, description: day.summary };
 }
 
-const DIFFICULTY_STYLE = {
-  easy: "border-cargo/40 bg-cargo/10 text-cargo",
-  medium: "border-warn/40 bg-warn/10 text-warn",
-  hard: "border-err/40 bg-err/10 text-err",
-} as const;
+const TAG = "rounded border border-line px-2 py-0.5 font-mono text-[11px] text-muted";
 
 export default async function DayPage({ params }: PageProps<"/day/[n]">): Promise<React.JSX.Element> {
   const { n } = await params;
@@ -35,25 +32,24 @@ export default async function DayPage({ params }: PageProps<"/day/[n]">): Promis
   const prev = all.find((d) => d.day === day.day - 1);
   const next = all.find((d) => d.day === day.day + 1);
   const notesHtml = day.body ? await renderMarkdown(day.body) : "";
-  let section = 0;
 
   return (
-    <article className="pt-12 sm:pt-16">
-      <p className="font-mono text-xs text-muted sm:text-sm">
-        <span className="font-bold text-cargo">{"   Compiling"}</span> day-{String(day.day).padStart(2, "0")} v0.1.0
-        (<time dateTime={day.date}>{day.date}</time>)
-      </p>
-      <h1 className="mt-4 text-3xl leading-tight font-black tracking-tight sm:text-5xl">
-        <span className="text-rust">Day {day.day}:</span> {day.title}
-      </h1>
-      <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{day.summary}</p>
+    <article>
+      <header className="border-b border-line pt-10 pb-6">
+        <p className="mb-2 font-mono text-xs text-muted">
+          Day {day.day} · {formatDate(day.date)}
+        </p>
+        <h1 className="mb-4 text-[26px] leading-[34px] font-semibold tracking-tight sm:text-[32px] sm:leading-10">
+          {day.title}
+        </h1>
+        <p className="text-lg leading-[30px] text-muted">{day.summary}</p>
+      </header>
 
       {day.read.length > 0 && (
-        <Section index={++section} title="what i read">
-          <ul className="grid gap-2">
+        <Section title="What I read">
+          <ul className="list-disc space-y-2 pl-5 leading-7">
             {day.read.map((r) => (
-              <li key={r} className="flex gap-3 leading-relaxed">
-                <span className="font-mono text-rust">→</span>
+              <li key={r}>
                 <InlineCode text={r} />
               </li>
             ))}
@@ -62,16 +58,15 @@ export default async function DayPage({ params }: PageProps<"/day/[n]">): Promis
       )}
 
       {day.sources.length > 0 && (
-        <Section index={++section} title="sources">
-          <ul className="grid gap-2 sm:grid-cols-2">
+        <Section title="Sources">
+          <ul className="space-y-2 leading-7">
             {day.sources.map((s) => (
               <li key={s.url}>
                 <a
                   href={s.url}
-                  className="flex h-full items-center gap-3 rounded-lg border border-line bg-panel px-4 py-3 text-sm transition-colors hover:border-rust/70 hover:bg-panel-2"
+                  className="underline decoration-line underline-offset-4 hover:text-rust hover:decoration-rust"
                 >
-                  <span aria-hidden>📖</span>
-                  <span>{s.title}</span>
+                  {s.title}
                 </a>
               </li>
             ))}
@@ -80,25 +75,22 @@ export default async function DayPage({ params }: PageProps<"/day/[n]">): Promis
       )}
 
       {day.problems.length > 0 && (
-        <Section index={++section} title="solved">
-          <div className="grid gap-10">
+        <Section title="Solved">
+          <div className="space-y-8">
             {day.problems.map((p) => (
               <div key={p.id}>
-                <div className="mb-4 flex flex-wrap items-center gap-3">
-                  <a
-                    href={leetcodeUrl(p.slug)}
-                    className="text-lg font-bold underline-offset-4 hover:text-ember hover:underline"
-                  >
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                  <a href={leetcodeUrl(p.slug)} className="font-medium hover:text-rust">
                     {p.id}. {p.title} ↗
                   </a>
-                  <span
-                    className={`rounded-full border px-2 py-0.5 font-mono text-[11px] ${DIFFICULTY_STYLE[p.difficulty]}`}
-                  >
-                    {p.difficulty}
+                  <span className="flex gap-1">
+                    <span className={TAG}>{p.difficulty}</span>
+                    <span className="rounded border border-rust px-2 py-0.5 font-mono text-[11px] text-rust">
+                      accepted
+                    </span>
                   </span>
-                  <span className="font-mono text-[11px] text-cargo">✓ accepted</span>
                 </div>
-                <div className="grid gap-4">
+                <div className="space-y-4">
                   {(day.solutions[p.id] ?? []).map((s) => (
                     <CodeBlock key={s.file} file={s.file} label={s.label} code={s.code} />
                   ))}
@@ -110,8 +102,8 @@ export default async function DayPage({ params }: PageProps<"/day/[n]">): Promis
       )}
 
       {day.errors.length > 0 && (
-        <Section index={++section} title="errors i hit">
-          <div className="grid gap-4">
+        <Section title="Errors I hit">
+          <div className="space-y-6">
             {day.errors.map((e, i) => (
               <CompilerError key={`${e.message}-${i}`} entry={e} />
             ))}
@@ -120,11 +112,10 @@ export default async function DayPage({ params }: PageProps<"/day/[n]">): Promis
       )}
 
       {day.learnings.length > 0 && (
-        <Section index={++section} title="learnings">
-          <ol className="grid gap-3">
-            {day.learnings.map((l, i) => (
-              <li key={l} className="flex gap-4 rounded-lg border border-line bg-panel px-4 py-3 leading-relaxed">
-                <span className="font-mono font-bold text-ember">{i + 1}</span>
+        <Section title="Learnings">
+          <ol className="list-decimal space-y-2 pl-5 leading-7">
+            {day.learnings.map((l) => (
+              <li key={l}>
                 <InlineCode text={l} />
               </li>
             ))}
@@ -133,14 +124,14 @@ export default async function DayPage({ params }: PageProps<"/day/[n]">): Promis
       )}
 
       {notesHtml && (
-        <Section index={++section} title="notes">
+        <Section title="Notes">
           <div className="notes" dangerouslySetInnerHTML={{ __html: notesHtml }} />
         </Section>
       )}
 
       {day.tweets.length > 0 && (
-        <Section index={++section} title="posted on x">
-          <div className="grid gap-4 sm:grid-cols-2">
+        <Section title="Posted on X">
+          <div className="space-y-4">
             {day.tweets.map((t) => (
               <TweetCard key={t.label} tweet={t} />
             ))}
@@ -148,20 +139,18 @@ export default async function DayPage({ params }: PageProps<"/day/[n]">): Promis
         </Section>
       )}
 
-      <nav className="mt-16 flex justify-between gap-4 border-t border-line/60 pt-6 font-mono text-sm">
+      <nav className="flex justify-between pt-6 font-mono text-[13px]">
         {prev ? (
-          <Link href={`/day/${prev.day}`} className="text-muted hover:text-ember">
-            ← day {prev.day}
+          <Link href={`/day/${prev.day}`} className="hover:text-rust">
+            ← Day {prev.day}
           </Link>
         ) : (
           <span />
         )}
-        {next ? (
-          <Link href={`/day/${next.day}`} className="text-muted hover:text-ember">
-            day {next.day} →
+        {next && (
+          <Link href={`/day/${next.day}`} className="hover:text-rust">
+            Day {next.day} →
           </Link>
-        ) : (
-          <span className="text-muted/60">day {day.day + 1}: compiling…</span>
         )}
       </nav>
     </article>

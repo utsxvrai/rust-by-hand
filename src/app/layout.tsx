@@ -24,14 +24,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrains.variable} dark h-full antialiased`}>
+    <html lang="en" className={`${inter.variable} ${jetbrains.variable} light h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <Header />
-        <main className="mx-auto w-full max-w-4xl flex-1 px-5 pb-24 sm:px-8">{children}</main>
-        <footer className="border-t border-line/60 py-8 text-center font-mono text-xs text-muted">
-          <p>
-            <span className="text-cargo">Finished</span> every solution on this site typed by hand ·{" "}
-            <a className="text-ember hover:underline" href="https://x.com/utsxvrai">
+        <main className="mx-auto w-full max-w-2xl flex-1 px-6 pb-12">{children}</main>
+        <footer className="border-t border-line">
+          <p className="mx-auto max-w-2xl px-6 py-6 font-mono text-xs text-warm">
+            Every solution on this site typed by hand ·{" "}
+            <a className="text-rust-ink hover:text-ink" href="https://x.com/utsxvrai">
               @utsxvrai
             </a>
           </p>

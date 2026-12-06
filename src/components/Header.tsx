@@ -1,42 +1,29 @@
 import Link from "next/link";
 
 const NAV = [
-  { href: "/", label: "days" },
-  { href: "/problems", label: "problems" },
-  { href: "/resources", label: "resources" },
+  { href: "/", label: "Days" },
+  { href: "/problems", label: "Problems" },
+  { href: "/resources", label: "Resources" },
 ] as const;
 
 export function Header(): React.JSX.Element {
   return (
-    <header className="sticky top-0 z-20 border-b border-line/60 bg-bg/80 backdrop-blur">
-      <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-        <Link href="/" className="group flex items-center gap-2 font-mono text-sm font-bold">
-          <span className="text-xl transition-transform group-hover:-rotate-12">🦀</span>
-          <span>
-            rust<span className="text-rust">-by-</span>hand
-          </span>
-          <span className="gear text-xs text-rust/70" aria-hidden>
-            ⚙
-          </span>
+    <header className="border-b border-line">
+      <nav className="mx-auto flex max-w-2xl items-center justify-between gap-4 px-6 py-4">
+        <Link href="/" className="text-lg font-semibold tracking-tight hover:text-rust-ink">
+          🦀 rust-by-hand
         </Link>
-        <nav className="flex items-center gap-1 font-mono text-xs sm:gap-2 sm:text-sm">
+        <div className="flex items-center gap-4 font-mono text-[13px] text-warm sm:gap-6">
           {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="rounded-md px-2 py-1 text-muted transition-colors hover:bg-panel-2 hover:text-ink"
-            >
+            <Link key={item.href} href={item.href} className="hover:text-ink">
               {item.label}
             </Link>
           ))}
-          <a
-            href="https://github.com/utsxvrai/rust-by-hand"
-            className="rounded-md px-2 py-1 text-muted transition-colors hover:bg-panel-2 hover:text-ink"
-          >
-            src
+          <a href="https://github.com/utsxvrai/rust-by-hand" className="hover:text-ink">
+            GitHub
           </a>
-        </nav>
-      </div>
+        </div>
+      </nav>
     </header>
   );
 }

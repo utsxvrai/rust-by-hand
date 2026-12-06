@@ -1,33 +1,32 @@
 @import "tailwindcss";
 
+/* "Paper & Ink Journal" tokens, from the Stitch design system */
 @theme inline {
-  --color-bg: #110c0a;
-  --color-panel: #1b1411;
-  --color-panel-2: #241a16;
-  --color-line: #3a2a22;
+  --color-paper: #faf9f6;
+  --color-paper-2: #f4f3f1;
+  --color-code: #efeeeb;
+  --color-ink: #1a1c1a;
+  --color-muted: #5f5e61;
+  --color-warm: #5a413c;
+  --color-line: #e2bfb8;
   --color-rust: #ce422b;
-  --color-ember: #f74c00;
-  --color-ink: #f3e9e2;
-  --color-muted: #a8968b;
-  --color-cargo: #8fd16a;
-  --color-err: #ff5f56;
-  --color-warn: #f5c451;
-  --color-gutter: #6fa8ff;
+  --color-rust-ink: #ab2915;
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains);
 }
 
 html {
-  background: var(--color-bg);
-  color-scheme: dark;
+  background: var(--color-paper);
 }
 
 body {
-  background:
-    radial-gradient(1200px 500px at 85% -10%, rgb(206 66 43 / 0.16), transparent 60%),
-    radial-gradient(800px 400px at -10% 10%, rgb(247 76 0 / 0.08), transparent 60%),
-    var(--color-bg);
+  background: var(--color-paper);
   color: var(--color-ink);
+}
+
+::selection {
+  background: #ffdad3;
+  color: #3f0300;
 }
 
 /* show code exactly as typed: no -> to → ligatures */
@@ -38,77 +37,32 @@ code,
   font-feature-settings: "calt" 0, "liga" 0;
 }
 
-::selection {
-  background: rgb(206 66 43 / 0.45);
-}
-
-/* oxidised grid texture */
-.rust-grid {
-  background-image:
-    linear-gradient(rgb(206 66 43 / 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(206 66 43 / 0.06) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-@keyframes spin-slow {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.gear {
-  display: inline-block;
-  animation: spin-slow 14s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gear {
-    animation: none;
-  }
-}
-
-/* shiki blocks: let our panels own the background */
-.code-block pre.shiki {
+/* shiki: let the container own the background */
+pre.shiki {
   background: transparent !important;
   margin: 0;
-  padding: 1rem 1.25rem;
+  padding: 1rem;
   overflow-x: auto;
-  font-size: 0.875rem;
-  line-height: 1.6;
-}
-
-/* line numbers for solution files */
-.code-block.numbered pre.shiki code {
-  counter-reset: line;
-}
-
-.code-block.numbered pre.shiki .line::before {
-  counter-increment: line;
-  content: counter(line);
-  display: inline-block;
-  width: 2ch;
-  margin-right: 1.25rem;
-  text-align: right;
-  color: rgb(168 150 139 / 0.45);
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 /* markdown notes */
 .notes {
-  line-height: 1.75;
-  color: var(--color-ink);
+  font-size: 16px;
+  line-height: 28px;
 }
 
 .notes h2 {
-  font-family: var(--font-jetbrains);
-  font-size: 1.125rem;
-  font-weight: 700;
-  margin: 2rem 0 0.75rem;
-  color: var(--color-ember);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 1.75rem 0 0.75rem;
 }
 
-.notes h2::before {
-  content: "// ";
-  color: var(--color-muted);
+.notes h2:first-child {
+  margin-top: 0;
 }
 
 .notes p {
@@ -116,77 +70,65 @@ code,
 }
 
 .notes a {
-  color: var(--color-ember);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: var(--color-line);
+  text-underline-offset: 4px;
 }
 
-.notes strong {
-  color: #fff;
+.notes a:hover {
+  color: var(--color-rust);
+}
+
+.notes ul {
+  list-style: disc;
+  padding-left: 1.25rem;
 }
 
 .notes :not(pre) > code {
   font-family: var(--font-jetbrains);
-  font-size: 0.85em;
-  background: var(--color-panel-2);
-  border: 1px solid var(--color-line);
-  border-radius: 6px;
-  padding: 0.1em 0.4em;
-  color: #ffb38a;
+  font-size: 13px;
+  background: var(--color-code);
+  border-radius: 0.25rem;
+  padding: 0.1em 0.375rem;
 }
 
 .notes pre.shiki {
-  background: var(--color-panel) !important;
+  background: var(--color-code) !important;
   border: 1px solid var(--color-line);
-  border-radius: 12px;
-  padding: 1rem 1.25rem;
+  border-radius: 0.25rem;
   margin: 1rem 0;
-  overflow-x: auto;
-  font-size: 0.875rem;
 }
 
 .notes table {
   width: 100%;
   border-collapse: collapse;
   margin: 1rem 0;
-  font-size: 0.925rem;
+  font-size: 14px;
 }
 
 .notes th,
 .notes td {
-  border: 1px solid var(--color-line);
-  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-line);
+  padding: 0.5rem 0.75rem 0.5rem 0;
   text-align: left;
 }
 
 .notes th {
-  background: var(--color-panel-2);
-  font-family: var(--font-jetbrains);
   font-weight: 600;
 }
 
-.notes ul {
-  list-style: none;
-  padding-left: 0;
-}
-
-.notes ul li::before {
-  content: "→ ";
-  color: var(--color-rust);
-}
-
-/* react-tweet, re-skinned in rust */
+/* react-tweet: flat, hairline, paper */
 .tweet-wrap .react-tweet-theme {
   --tweet-container-margin: 0;
-  --tweet-bg-color: var(--color-panel);
-  --tweet-bg-color-hover: var(--color-panel-2);
+  --tweet-bg-color: var(--color-paper);
+  --tweet-bg-color-hover: var(--color-paper-2);
   --tweet-border: 1px solid var(--color-line);
   --tweet-font-color: var(--color-ink);
   --tweet-font-color-secondary: var(--color-muted);
-  --tweet-color-blue-primary: var(--color-ember);
-  --tweet-color-blue-primary-hover: var(--color-rust);
-  --tweet-color-blue-secondary: var(--color-ember);
-  --tweet-color-blue-secondary-hover: rgb(247 76 0 / 0.12);
+  --tweet-color-blue-primary: var(--color-rust);
+  --tweet-color-blue-primary-hover: var(--color-rust-ink);
+  --tweet-color-blue-secondary: var(--color-rust);
+  --tweet-color-blue-secondary-hover: rgb(206 66 43 / 0.08);
   --tweet-font-family: var(--font-inter);
-  --tweet-body-font-size: 1.05rem;
+  --tweet-body-font-size: 1rem;
 }

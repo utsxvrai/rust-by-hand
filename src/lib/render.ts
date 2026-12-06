@@ -9,7 +9,7 @@ import rehypeStringify from "rehype-stringify";
 import { getTweet } from "react-tweet/api";
 import type { Tweet } from "react-tweet/api";
 
-const SHIKI_THEME = "vitesse-dark";
+const SHIKI_THEME = "vitesse-light";
 
 export async function highlightRust(code: string): Promise<string> {
   "use cache";

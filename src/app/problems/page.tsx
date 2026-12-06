@@ -8,47 +8,34 @@ export default function ProblemsPage(): React.JSX.Element {
   const problems = getAllProblems();
 
   return (
-    <div className="pt-12 sm:pt-16">
-      <p className="font-mono text-xs text-muted sm:text-sm">
-        <span className="text-rust">$</span> cargo test -- --list
-      </p>
-      <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-5xl">Problems solved</h1>
-      <p className="mt-3 text-muted">
-        {problems.length} LeetCode problems, all in Rust, all typed by hand.
-      </p>
+    <>
+      <header className="border-b border-line pt-10 pb-6">
+        <h1 className="text-[26px] leading-[34px] font-semibold tracking-tight sm:text-[32px] sm:leading-10">
+          Problems
+        </h1>
+        <p className="mt-2 text-lg leading-[30px] text-muted">
+          {problems.length} LeetCode problems, all in Rust, all typed by hand.
+        </p>
+      </header>
 
-      <div className="mt-10 overflow-x-auto rounded-xl border border-line">
-        <table className="w-full min-w-[520px] text-left text-sm">
-          <thead className="bg-panel-2 font-mono text-xs text-muted">
-            <tr>
-              <th className="px-4 py-3 font-medium">#</th>
-              <th className="px-4 py-3 font-medium">problem</th>
-              <th className="px-4 py-3 font-medium">difficulty</th>
-              <th className="px-4 py-3 font-medium">versions</th>
-              <th className="px-4 py-3 font-medium">day</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line bg-panel">
-            {problems.map((p) => (
-              <tr key={`${p.day}-${p.id}`} className="transition-colors hover:bg-panel-2">
-                <td className="px-4 py-3 font-mono text-ember">{p.id}</td>
-                <td className="px-4 py-3">
-                  <a href={leetcodeUrl(p.slug)} className="hover:text-ember hover:underline">
-                    {p.title} ↗
-                  </a>
-                </td>
-                <td className="px-4 py-3 font-mono text-xs text-cargo">{p.difficulty}</td>
-                <td className="px-4 py-3 font-mono text-xs text-muted">{p.solutions.length}</td>
-                <td className="px-4 py-3 font-mono text-xs">
-                  <Link href={`/day/${p.day}`} className="text-muted hover:text-ember">
-                    day {p.day} →
-                  </Link>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
+      <ul>
+        {problems.map((p) => (
+          <li
+            key={`${p.day}-${p.id}`}
+            className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line py-4"
+          >
+            <a href={leetcodeUrl(p.slug)} className="hover:text-rust">
+              <span className="font-mono text-[13px] text-muted">{p.id}.</span> {p.title} ↗
+            </a>
+            <span className="flex items-center gap-3 font-mono text-[11px] text-muted">
+              <span>{p.difficulty}</span>
+              <Link href={`/day/${p.day}`} className="text-rust-ink hover:text-ink">
+                Day {p.day}
+              </Link>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
