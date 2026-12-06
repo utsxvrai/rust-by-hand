@@ -1,26 +1,192 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: #110c0a;
+  --color-panel: #1b1411;
+  --color-panel-2: #241a16;
+  --color-line: #3a2a22;
+  --color-rust: #ce422b;
+  --color-ember: #f74c00;
+  --color-ink: #f3e9e2;
+  --color-muted: #a8968b;
+  --color-cargo: #8fd16a;
+  --color-err: #ff5f56;
+  --color-warn: #f5c451;
+  --color-gutter: #6fa8ff;
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-bg);
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgb(206 66 43 / 0.16), transparent 60%),
+    radial-gradient(800px 400px at -10% 10%, rgb(247 76 0 / 0.08), transparent 60%),
+    var(--color-bg);
+  color: var(--color-ink);
+}
+
+/* show code exactly as typed: no -> to → ligatures */
+pre,
+code,
+.font-mono {
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0;
+}
+
+::selection {
+  background: rgb(206 66 43 / 0.45);
+}
+
+/* oxidised grid texture */
+.rust-grid {
+  background-image:
+    linear-gradient(rgb(206 66 43 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(206 66 43 / 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.gear {
+  display: inline-block;
+  animation: spin-slow 14s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gear {
+    animation: none;
+  }
+}
+
+/* shiki blocks: let our panels own the background */
+.code-block pre.shiki {
+  background: transparent !important;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* line numbers for solution files */
+.code-block.numbered pre.shiki code {
+  counter-reset: line;
+}
+
+.code-block.numbered pre.shiki .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 2ch;
+  margin-right: 1.25rem;
+  text-align: right;
+  color: rgb(168 150 139 / 0.45);
+}
+
+/* markdown notes */
+.notes {
+  line-height: 1.75;
+  color: var(--color-ink);
+}
+
+.notes h2 {
+  font-family: var(--font-jetbrains);
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 2rem 0 0.75rem;
+  color: var(--color-ember);
+}
+
+.notes h2::before {
+  content: "// ";
+  color: var(--color-muted);
+}
+
+.notes p {
+  margin: 0.75rem 0;
+}
+
+.notes a {
+  color: var(--color-ember);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.notes strong {
+  color: #fff;
+}
+
+.notes :not(pre) > code {
+  font-family: var(--font-jetbrains);
+  font-size: 0.85em;
+  background: var(--color-panel-2);
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  padding: 0.1em 0.4em;
+  color: #ffb38a;
+}
+
+.notes pre.shiki {
+  background: var(--color-panel) !important;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  overflow-x: auto;
+  font-size: 0.875rem;
+}
+
+.notes table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.925rem;
+}
+
+.notes th,
+.notes td {
+  border: 1px solid var(--color-line);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.notes th {
+  background: var(--color-panel-2);
+  font-family: var(--font-jetbrains);
+  font-weight: 600;
+}
+
+.notes ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.notes ul li::before {
+  content: "→ ";
+  color: var(--color-rust);
+}
+
+/* react-tweet, re-skinned in rust */
+.tweet-wrap .react-tweet-theme {
+  --tweet-container-margin: 0;
+  --tweet-bg-color: var(--color-panel);
+  --tweet-bg-color-hover: var(--color-panel-2);
+  --tweet-border: 1px solid var(--color-line);
+  --tweet-font-color: var(--color-ink);
+  --tweet-font-color-secondary: var(--color-muted);
+  --tweet-color-blue-primary: var(--color-ember);
+  --tweet-color-blue-primary-hover: var(--color-rust);
+  --tweet-color-blue-secondary: var(--color-ember);
+  --tweet-color-blue-secondary-hover: rgb(247 76 0 / 0.12);
+  --tweet-font-family: var(--font-inter);
+  --tweet-body-font-size: 1.05rem;
 }
